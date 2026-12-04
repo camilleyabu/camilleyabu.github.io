@@ -36,6 +36,15 @@ document.querySelectorAll("#projects .chip").forEach((chip) => {
 });
 
 
+// ===== Project details: click a card to open its dialog =====
+document.querySelectorAll(".project[data-modal]").forEach((card) => {
+  const dlg = document.getElementById(card.dataset.modal);
+  card.addEventListener("click", (e) => { if (!e.target.closest("a")) dlg.showModal(); });
+  dlg.querySelector(".modal-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("close", () => card.querySelector("button").focus());
+});
+
 // ===== Experience tabs =====
 document.querySelectorAll(".exp-tabs .chip").forEach((tab) => {
   tab.addEventListener("click", () => {

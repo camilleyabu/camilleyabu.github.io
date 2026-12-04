@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=20261109f" />
+  <link rel="stylesheet" href="style.css?v=20261203a" />
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -370,6 +370,14 @@
       </div>
 
       <div class="project-grid">
+        <article class="project reveal has-more" data-cat="ml" data-modal="agent-hq">
+          <span class="p-kind">ML / AI · Personal</span>
+          <h3>Agent HQ</h3>
+          <p>A chief of staff agent and five specialists that run my week from a shared second brain of markdown files, plus a live 3D office that shows what each agent is doing.</p>
+          <div class="tags"><span>Claude Code</span><span>LangGraph</span><span>Python</span><span>three.js</span></div>
+          <button type="button" class="link" aria-haspopup="dialog" aria-controls="agent-hq">Details →</button>
+        </article>
+
         <article class="project reveal" data-cat="ml">
           <span class="p-kind">Research · In progress</span>
           <h3>LECF-Lite</h3>
@@ -416,6 +424,48 @@
           <div class="tags"><span>Luau</span><span>Python</span><span>Fetch.ai</span></div>
         </article>
       </div>
+
+      <dialog id="agent-hq" class="project-modal" aria-labelledby="agent-hq-title">
+        <button type="button" class="modal-close" aria-label="Close">✕</button>
+        <img src="assets/agent-hq-office.png" alt="Agent HQ's 3D dollhouse office: a pink room ringed by cherry blossom trees, with labeled stations for the inbox desk, study desk, internship board, application desk, research lab, and second brain bookshelf. The agents gather in the lounge near the arcade and snack bar." width="1960" height="1322" loading="lazy" />
+        <div class="modal-body">
+          <span class="p-kind">ML / AI · Personal</span>
+          <h3 id="agent-hq-title">Agent HQ</h3>
+          <p class="modal-lede">A chief of staff agent and five specialist agents that run my week from a shared second brain of markdown files, plus a 3D office that shows what each agent is doing in real time.</p>
+
+          <p class="edu-label">The problem</p>
+          <p>I'm a fourth year Computer Engineering student aiming for ML engineering in biotech, and I was juggling internship applications, a research project, finals, and email. I wanted agents that do the busywork but never act on my behalf without my OK.</p>
+
+          <p class="edu-label">What I built</p>
+          <ul>
+            <li><b>Chief</b> is the main Claude Code session. It reads my priorities, writes a daily plan, and hands work to specialists, running independent ones in parallel.</li>
+            <li><b>Inbox</b> triages Gmail through a small Python tool on the Gmail API. It labels and drafts, and never sends or deletes.</li>
+            <li><b>Scout</b> pulls five public job lists from GitHub every morning, dedupes them, scores each role against my goals, excludes roles I can't take, and writes a digest with links.</li>
+            <li><b>Research</b> keeps up with my research project's repo and helps with experiment code. By design it never writes paper text.</li>
+            <li><b>Apply</b> fills applications from saved answers, tracks everything in a CSV, and never submits without my approval.</li>
+            <li><b>Study</b> tracks deadlines, plans study blocks, and builds study guides I copy by hand.</li>
+          </ul>
+
+          <p class="edu-label">How it works</p>
+          <p>Everything the agents know lives in a <code>brain/</code> folder of markdown files, and every action is appended to an event log. Specialists are Claude Code subagents with their own instructions and tool permissions, started by slash commands like /morning, /scout, and /apply. Instructions and permissions enforce the hard rules: drafts only, no sending email, no deleting, no submitting forms. A weekly LangGraph loop collects my feedback, scores agents on test cases, proposes small edits to a whitelisted set of instruction files, reruns the tests, and pauses for my approval before anything changes.</p>
+
+          <p class="edu-label">The 3D office</p>
+          <p>A small three.js dollhouse office where each agent has a desk and rests in a lounge with couches, a snack bar, and an arcade. Claude Code hooks log when an agent starts and finishes, and the page polls that log, so agents walk to their desk while they work and back to the lounge when they're done. Tapping an agent follows it and shows what it's doing, what it finished last, and what's on its plate.</p>
+          <p>A chat panel lets me ask any agent a question. A small Python server runs that agent headlessly in read only mode, with no edits, email, or web access, and only accepts requests from the office page. Job agents only link to postings already in my files. When an agent has something new, like the morning plan, its avatar gets a red badge that opens its message in the chat.</p>
+
+          <p class="edu-label">What I learned</p>
+          <ul>
+            <li>Design agents around guardrails and human approval.</li>
+            <li>Use hooks to observe agent activity instead of trusting agents to report it.</li>
+            <li>Build an eval and approval loop so the system improves without silently changing itself. I checked every scout change against its test set before keeping it.</li>
+            <li>Ground answers in my own files so links and facts can't be made up.</li>
+            <li>Make agent work visible and friendly instead of a wall of logs.</li>
+          </ul>
+
+          <p class="edu-label">Tech</p>
+          <div class="tags"><span>Claude Code</span><span>Subagents</span><span>Skills</span><span>Slash commands</span><span>Hooks</span><span>LangGraph</span><span>Python</span><span>Gmail API</span><span>three.js</span><span>JavaScript</span><span>HTML/CSS</span></div>
+        </div>
+      </dialog>
     </section>
 
     <section id="education" class="section">
@@ -519,6 +569,6 @@
     <p>© <span id="year"></span> Camille Yabu</p>
   </footer>
 
-  <script src="script.js?v=20261109f"></script>
+  <script src="script.js?v=20261203a"></script>
 </body>
 </html>
